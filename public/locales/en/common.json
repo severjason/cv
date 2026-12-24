@@ -3,11 +3,13 @@
   "at": "at",
   "visit": "Visit",
   "profile": "Profile",
-  "recommendations": "Read what others say about my work.",
+  "recommendations": "LinkedIn recommendations",
   "photo": "photo",
   "emailCopy": "Copy email",
+  "emailCopied": "Email copied",
+  "emailCopyFailed": "Could not copy email",
   "links": {
-    "email": "Email me",
+    "email": "Show email",
     "phone": "Phone me",
     "location": "My location"
   },
@@ -25,7 +27,15 @@
     "title": "Skills",
     "primary": "Primary",
     "secondary": "Secondary",
-    "soft": "Soft skills"
+    "soft": "Soft skills",
+    "frontend": "Frontend",
+    "architecture": "Architecture",
+    "ui": "UI and accessibility",
+    "quality": "Testing and quality",
+    "backend": "Backend and databases",
+    "tooling": "Infrastructure and tooling",
+    "ai": "AI-assisted development",
+    "leadership": "Technical leadership"
   },
   "languages": {
     "title": "Languages"

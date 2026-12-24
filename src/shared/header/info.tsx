@@ -3,7 +3,6 @@ import React, { ReactElement, useState } from 'react';
 import { useAppTranslations } from '@/hooks';
 import { useData } from '@/hooks/use-data';
 import { Buttons, Icons } from '@/shared';
-import { getBtnClx } from '@/shared/button';
 
 type ItemProps = {
   title: string | ReactElement;
@@ -25,36 +24,74 @@ const EmailInfo = () => {
   const { t } = useAppTranslations();
   const { data } = useData();
   const [emailIsShown, setEmailIsShown] = useState(false);
-
-  const onShowEmail = () => setEmailIsShown(true);
+  const [copyStatus, setCopyStatus] = useState<'copied' | 'failed' | null>(null);
 
   const email = data?.main_info?.email;
-
-  const handleCopy = async () => {
-    if (!email) return;
-    await navigator.clipboard.writeText(email);
-  };
-
-  const handleClick = async (e: React.MouseEvent) => {
-    if (emailIsShown) return handleCopy();
-    e.preventDefault();
-    onShowEmail();
-  };
-
   if (!email) return null;
+
+  const handleClick = async () => {
+    if (!emailIsShown) {
+      setEmailIsShown(true);
+      return;
+    }
+
+    setCopyStatus(null);
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('failed');
+    }
+  };
 
   return (
     <Item
       icon={<Icons.Email className="fill-white" />}
       title={
-        <p
-          title={t(emailIsShown ? 'common:emailCopy' : 'common:links.email')}
-          className={getBtnClx({ variant: 'link' })}
-          onClick={handleClick}
-        >
-          <span className="flex cv-print:hidden">{emailIsShown ? email : t('common:links.email')}</span>
-          <span className="hidden hover:flex cv-print:flex">{email}</span>
-        </p>
+        <>
+          <button
+            type="button"
+            className="inline-flex min-h-6 items-center gap-2 text-left underline-offset-4 hover:cursor-pointer hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cv-print:hidden"
+            title={emailIsShown ? t('common:emailCopy') : undefined}
+            onClick={handleClick}
+          >
+            <span className="wrap-anywhere">{emailIsShown ? email : t('common:links.email')}</span>
+            {emailIsShown && (
+              <>
+                <span className="sr-only">{t('common:emailCopy')}</span>
+                <svg
+                  aria-hidden="true"
+                  className="size-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {copyStatus === 'copied' ? (
+                    <path d="m5 12 4 4L19 6" />
+                  ) : (
+                    <>
+                      <rect x="8" y="8" width="12" height="12" rx="2" />
+                      <path d="M16 4H6a2 2 0 0 0-2 2v10" />
+                    </>
+                  )}
+                </svg>
+              </>
+            )}
+          </button>
+          <output className="sr-only cv-print:hidden">
+            {copyStatus === 'copied' && t('common:emailCopied')}
+            {copyStatus === 'failed' && t('common:emailCopyFailed')}
+          </output>
+          {copyStatus === 'failed' && (
+            <span aria-hidden="true" className="text-sm cv-print:hidden">
+              {t('common:emailCopyFailed')}
+            </span>
+          )}
+          <span className="hidden cv-print:inline">{email}</span>
+        </>
       }
     />
   );

@@ -7,6 +7,7 @@ import { Buttons, Icons } from '@/shared';
 const Socials = () => {
   const { t } = useAppTranslations();
   const { data } = useData();
+  const recommendations = data?.profile?.recommendations_link;
 
   const socials = [
     {
@@ -30,7 +31,11 @@ const Socials = () => {
   ];
 
   return (
-    <div className={'w-full flex justify-center bg-primary-950 md:rounded-bl-xs md:rounded-br-xs gap-1 py-0.5'}>
+    <div
+      className={
+        'w-full flex flex-wrap items-center justify-center bg-primary-950 md:rounded-bl-xs md:rounded-br-xs gap-1 py-0.5'
+      }
+    >
       {socials
         .filter(s => s.href)
         .map(({ Icon, href, title, id }) => (
@@ -40,6 +45,30 @@ const Socials = () => {
             </Buttons.Button>
           </a>
         ))}
+      {recommendations && (
+        <a
+          href={recommendations}
+          target="_blank"
+          rel="noreferrer noopener"
+          aria-label={t('common:recommendations')}
+          title={t('common:recommendations')}
+          className="inline-flex size-12 items-center justify-center rounded-full text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white cv-print:hidden"
+        >
+          <svg
+            aria-hidden="true"
+            className="size-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path
+              strokeLinejoin="round"
+              d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"
+            />
+          </svg>
+        </a>
+      )}
     </div>
   );
 };

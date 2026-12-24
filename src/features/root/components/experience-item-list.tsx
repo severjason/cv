@@ -41,7 +41,18 @@ const ExperienceItemList: React.FC<Pick<ExperienceItem, 'list' | 'stack'>> = ({ 
               <div className="flex flex-nowrap">
                 {list?.length > 1 && !!item.text.is_list && <Icons.List />}
                 <span className={'flex-1 my-1'}>
-                  <Titles.Text {...item} />
+                  {item.short ? (
+                    <>
+                      <span className="cv-print:hidden">
+                        <Titles.Text title={item.title} text={item.text} />
+                      </span>
+                      <span className="hidden cv-print:inline">
+                        <Titles.Text title={item.title} text={item.short} />
+                      </span>
+                    </>
+                  ) : (
+                    <Titles.Text title={item.title} text={item.text} />
+                  )}
                   {item.link && (
                     <Buttons.Button
                       component={'a'}

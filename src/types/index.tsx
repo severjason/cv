@@ -14,7 +14,6 @@ export type CVDataResponse = CVData | null | undefined;
 export type Profile = {
   start_year: number;
   full: I18Data;
-  short: I18Data;
   recommendations_link?: string;
 };
 
@@ -66,6 +65,7 @@ type ListItemText = I18Data & {
 
 export type ListItem = {
   text: ListItemText;
+  short?: I18Data;
   title?: string | I18Data;
   link?: string;
   sub_items?: ListSubItem[];
@@ -94,11 +94,18 @@ export type EducationDataBasic = {
   addition?: string;
 };
 
-export type SkillsData = {
-  primary: SkillListItem[][];
-  secondary: SkillListItem[][];
-  soft: SkillListItem[][];
+export type SkillGroup = {
+  category: 'frontend' | 'architecture' | 'ui' | 'quality' | 'backend' | 'tooling' | 'ai' | 'leadership';
+  items: SkillListItem[];
 };
+
+export type SkillsData =
+  | SkillGroup[]
+  | {
+      primary: SkillListItem[][];
+      secondary: SkillListItem[][];
+      soft: SkillListItem[][];
+    };
 
 type SkillListItemBase = {
   important?: boolean;
