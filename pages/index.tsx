@@ -18,7 +18,7 @@ const CvPage = ({ data }: { data: CVDataResponse }) => {
 
   const title = `${fullName} | ${position}`;
 
-  const description = parseI18Data(data?.profile?.short).replace('[year]', yearsOfExperience);
+  const description = parseI18Data(data?.profile?.full).replace('[year]', yearsOfExperience);
 
   return (
     <Layout title={title} description={description} data={data}>

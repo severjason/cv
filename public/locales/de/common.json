@@ -3,11 +3,13 @@
   "at": "bei",
   "visit": "Besuchen",
   "profile": "Profil",
-  "recommendations": "Lesen Sie, was andere über meine Arbeit sagen.",
+  "recommendations": "LinkedIn-Empfehlungen",
   "photo": "Foto",
   "emailCopy": "E-Mail kopieren",
+  "emailCopied": "E-Mail-Adresse kopiert",
+  "emailCopyFailed": "E-Mail-Adresse konnte nicht kopiert werden",
   "links": {
-    "email": "Schreib mir eine E-Mail",
+    "email": "E-Mail-Adresse anzeigen",
     "phone": "Ruf mich an",
     "location": "Mein Standort"
   },
@@ -25,7 +27,15 @@
     "title": "Fähigkeiten",
     "primary": "Primär",
     "secondary": "Sekundär",
-    "soft": "Soft Skills"
+    "soft": "Soft Skills",
+    "frontend": "Frontend",
+    "architecture": "Architektur",
+    "ui": "UI und Barrierefreiheit",
+    "quality": "Tests und Qualität",
+    "backend": "Backend und Datenbanken",
+    "tooling": "Infrastruktur und Werkzeuge",
+    "ai": "KI-gestützte Entwicklung",
+    "leadership": "Technische Leitung"
   },
   "languages": {
     "title": "Sprachen"
